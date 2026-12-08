@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Capacete Esquadrão Acelera + DPA · 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#f3f3f1;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1d2233}
+#c{position:fixed;inset:0}
+.ui{position:fixed;left:20px;top:20px;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 6px 24px rgba(0,0,0,.08);width:250px}
+.ui h1{font-size:15px;margin:0 0 4px} .ui p{font-size:12px;margin:0 0 12px;color:#666}
+.ui label{display:block;font-size:13px;margin:10px 0 4px} .ui input[type=range]{width:100%}
+.row{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.btns button{border:1px solid #d8d8d8;background:#fafafa;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
+.btns button:hover{background:#eee}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:#888}
+</style></head><body>
+<div id="load">carregando modelo...</div>
+<canvas id="c"></canvas>
+<div class="ui">
+ <h1>Esquadrão Acelera + DPA</h1><p><a href="./" style="color:#003978">← voltar</a> · Tamanho 58 · arraste para girar, role para zoom</p>
+ <label>Viseira fumê <span id="vs">0°</span></label><input id="smoke" type="range" min="0" max="60" value="0">
+ <label>Viseira cristal <span id="vc">0°</span></label><input id="clear" type="range" min="0" max="60" value="0">
+ <div class="row"><input id="guard" type="checkbox" checked><span>Queixeira removível</span></div>
+ <div class="row"><input id="spin" type="checkbox"><span>Girar sozinho</span></div>
+ <div class="btns"><button data-v="0,0">Frente</button><button data-v="90,5">Lado</button><button data-v="180,8">Nuca</button><button data-v="35,15">3/4</button><button data-v="0,85">Topo</button></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas=document.getElementById('c');
+const r=new THREE.WebGLRenderer({canvas,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2)); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf3f3f1);
+const pm=new THREE.PMREMGenerator(r); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,0.01,20);
+const ctl=new OrbitControls(cam,canvas); ctl.enableDamping=true; ctl.target.set(0,0,0.01); ctl.minDistance=0.35; ctl.maxDistance=3;
+const key=new THREE.DirectionalLight(0xffffff,1.2); key.position.set(-1,1.4,1.4); scene.add(key);
+function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size); size();
+function view(phi,el,d=1.15){phi*=Math.PI/180;el*=Math.PI/180;
+  cam.position.set(Math.sin(phi)*Math.cos(el)*d, Math.sin(el)*d, Math.cos(phi)*Math.cos(el)*d); ctl.update();}
+view(35,12);
+let smoke,clear,guard;
+new GLTFLoader().load('capacete.glb',g=>{
+  scene.add(g.scene);
+  smoke=g.scene.getObjectByName('Eixo_Viseira_Fume'); clear=g.scene.getObjectByName('Eixo_Viseira_Cristal');
+  guard=g.scene.getObjectByName('Queixeira_Removivel');
+  g.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.transmission>0){o.material.thickness=0.002;o.material.side=THREE.DoubleSide;}});
+  document.getElementById('load').remove();
+},x=>{if(x.total)document.getElementById('load').textContent='carregando modelo... '+Math.round(100*x.loaded/x.total)+'%';});
+const $=id=>document.getElementById(id);
+$('smoke').oninput=e=>{$('vs').textContent=e.target.value+'°'; if(smoke) smoke.rotation.x=-e.target.value*Math.PI/180;};
+$('clear').oninput=e=>{$('vc').textContent=e.target.value+'°'; if(clear) clear.rotation.x=-e.target.value*Math.PI/180;};
+$('guard').onchange=e=>{if(guard) guard.visible=e.target.checked;};
+document.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{const [p,e]=b.dataset.v.split(',').map(Number);view(p,e);});
+(function loop(){requestAnimationFrame(loop); ctl.autoRotate=$('spin').checked; ctl.update(); r.render(scene,cam);})();
+</script></body></html>
