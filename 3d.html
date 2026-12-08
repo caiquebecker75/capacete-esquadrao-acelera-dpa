@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;background:#f3f3f1;font-family:-apple-system,Helv
  <label>Viseira fumê <span id="vs">0°</span></label><input id="smoke" type="range" min="0" max="60" value="0">
  <label>Viseira cristal <span id="vc">0°</span></label><input id="clear" type="range" min="0" max="60" value="0">
  <div class="row"><input id="guard" type="checkbox" checked><span>Queixeira removível</span></div>
- <div class="row"><input id="spin" type="checkbox"><span>Girar sozinho</span></div>
+ <div class="row"><input id="spin" type="checkbox" checked><span>Girar sozinho</span></div>
  <div class="btns"><button data-v="0,0">Frente</button><button data-v="90,5">Lado</button><button data-v="180,8">Nuca</button><button data-v="35,15">3/4</button><button data-v="0,85">Topo</button></div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -36,11 +36,11 @@ r.setPixelRatio(Math.min(devicePixelRatio,2)); r.toneMapping=THREE.ACESFilmicTon
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf3f3f1);
 const pm=new THREE.PMREMGenerator(r); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(30,1,0.01,20);
-const ctl=new OrbitControls(cam,canvas); ctl.enableDamping=true; ctl.target.set(0,0,0.01); ctl.minDistance=0.35; ctl.maxDistance=3;
+const ctl=new OrbitControls(cam,canvas); ctl.enableDamping=true; ctl.target.set(0,0,0.01); ctl.minDistance=0.35; ctl.autoRotateSpeed=1.6; ctl.maxDistance=3;
 const key=new THREE.DirectionalLight(0xffffff,1.2); key.position.set(-1,1.4,1.4); scene.add(key);
 function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 addEventListener('resize',size); size();
-function view(phi,el,d=1.15){phi*=Math.PI/180;el*=Math.PI/180;
+function view(phi,el,d=1.7){phi*=Math.PI/180;el*=Math.PI/180;
   cam.position.set(Math.sin(phi)*Math.cos(el)*d, Math.sin(el)*d, Math.cos(phi)*Math.cos(el)*d); ctl.update();}
 view(35,12);
 let smoke,clear,guard;
