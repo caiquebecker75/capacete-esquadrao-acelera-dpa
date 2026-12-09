@@ -7,7 +7,7 @@ Peels F-21 tamanho 58 · 75 LAB
 03_prancha/               todas as peças numa folha de 600 mm de largura, para imprimir e recortar
 
 Cada peça vem em 3 formatos:
-  .pdf  vetor, CMYK, tamanho real. Camadas: Sangria azul (1,5 mm), Verde, Branco, Laranja, CutContour
+  .pdf  vetor, CMYK, tamanho real. Camadas: Sangria azul (1,5 mm), Contorno azul (logos), Verde, Branco, Laranja, CutContour
   .svg  vetor, RGB, tamanho real em mm
   .png  600 dpi, fundo transparente, sem sangria e sem linha de corte
 
