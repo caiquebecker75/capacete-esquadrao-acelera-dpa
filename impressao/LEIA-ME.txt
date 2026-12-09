@@ -1,0 +1,28 @@
+CAPACETE ESQUADRÃO ACELERA + DPA · ARQUIVOS PARA IMPRESSÃO
+Peels F-21 tamanho 58 · 75 LAB
+
+00_mapa_de_aplicacao.pdf  onde vai cada peça (vistas), lista de peças com medidas e cores
+01_logos/                 logos do KV em vetor, com contorno azul (3 mm na frente, 2,5 mm nos demais)
+02_grafismo/              cada peça do grafismo planificada do casco, no tamanho real
+03_prancha/               todas as peças numa folha de 600 mm de largura, para imprimir e recortar
+
+Cada peça vem em 3 formatos:
+  .pdf  vetor, CMYK, tamanho real. Camadas: Sangria azul (1,5 mm), Verde, Branco, Laranja, CutContour
+  .svg  vetor, RGB, tamanho real em mm
+  .png  600 dpi, fundo transparente, sem sangria e sem linha de corte
+
+CORES
+  Azul Esquadrão   HEX #003978   RGB 0 57 120   CMYK 96/76/7/19   (Fundo do casco e contorno dos logos)
+  Verde Acelera    HEX #88C551   RGB 136 197 81   CMYK 45/0/85/1   (Faixas, contorno da águia e logo)
+  Branco           HEX #FFFFFF   RGB 255 255 255   CMYK 0/0/0/0   (Faixas, águia e letras do logo)
+  Laranja DPA      HEX #DE6D27   RGB 222 109 39   CMYK 2/63/93/4   (Par de faixas central, olho da águia, ESQUADRÃO)
+
+OBSERVAÇÕES
+- O KV foi feito em RGB e não traz Pantone. O CMYK acima é conversão de referência: aprovar com prova de cor.
+- As peças do casco foram planificadas a partir da curvatura do casco. Nas pontas das peças grandes
+  (L01, L02, N01, N02, T02, T03) pode haver até ~5% de diferença. Imprima um gabarito 1:1 em papel
+  e confira no capacete antes de produzir.
+- -D e -E são pares: a peça E é o espelho da D.
+- Peças do topo (T): o alto da arte aponta para a frente do capacete.
+- 3 pontinhos soltos de 2 a 3 mm que existiam no grafismo foram descartados (não dá para aplicar).
+- Medidas do casco estimadas a partir de fotos: o gabarito em papel é o teste final.
