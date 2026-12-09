@@ -9,10 +9,11 @@ LG01  Acelera + DPA, frente (1 un.)
 LG02  Acelera + DPA, laterais (2 un.)
 LG03  Lactalis / DPA, nuca (1 un.)
 
-Cada logo vem em 3 formatos:
+Cada logo vem em 4 arquivos:
   .pdf  vetor, CMYK, tamanho real. Camadas: Sangria azul (1,5 mm), Contorno azul, Verde, Branco, Laranja, CutContour
   .svg  vetor, RGB, tamanho real em mm
   .png  600 dpi, fundo transparente, com o contorno azul, sem sangria e sem linha de corte
+  _sem_fundo.png  600 dpi, só o desenho do logo, sem o contorno azul, fundo transparente
 
 CORES
   Azul Esquadrão   HEX #003978   RGB 0 57 120   CMYK 96/76/7/19   (Fundo do casco e contorno dos logos)
