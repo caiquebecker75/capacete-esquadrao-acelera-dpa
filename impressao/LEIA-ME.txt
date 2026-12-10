@@ -3,7 +3,8 @@ Peels F-21 tamanho 58 · 75 LAB
 
 00_mapa_de_aplicacao.pdf  onde vai cada logo (vistas), medidas e cores
 01_logos/                 logos do KV em vetor, com contorno azul (3 mm na frente, 2,5 mm nos demais)
-03_prancha/prancha_impressao_corte_300mm.pdftodos os logos numa folha, para imprimir e recortar
+02_cores_tinta_poliester.png  ficha das cores (Pantone) para a loja de tintas
+03_prancha/prancha_impressao_corte_300mm.pdf  todos os logos numa folha, para imprimir e recortar
 
 LG01  Acelera + DPA, frente (1 un.)
 LG02  Acelera + DPA, laterais (2 un.)
@@ -16,11 +17,14 @@ Cada logo vem em 4 arquivos:
   _sem_fundo.png  600 dpi, só o desenho do logo, sem o contorno azul, fundo transparente
 
 CORES
-  Azul Esquadrão   HEX #003978   RGB 0 57 120   CMYK 96/76/7/19   (Fundo do casco e contorno dos logos)
-  Verde Acelera    HEX #88C551   RGB 136 197 81   CMYK 45/0/85/1   (Faixas, contorno da águia e logo)
-  Branco           HEX #FFFFFF   RGB 255 255 255   CMYK 0/0/0/0   (Faixas, águia e letras do logo)
-  Laranja DPA      HEX #DE6D27   RGB 222 109 39   CMYK 2/63/93/4   (Par de faixas central, olho da águia, ESQUADRÃO)
+  Azul Esquadrão   HEX #003978   RGB 0 57 120   CMYK 96/76/7/19   Pantone 654 C (ΔE 1,6)   (Fundo do casco e contorno dos logos)
+  Verde Acelera    HEX #88C551   RGB 136 197 81   CMYK 45/0/85/1   Pantone 360 C (ΔE 3,7)   (Faixas, contorno da águia e logo)
+  Branco           HEX #FFFFFF   RGB 255 255 255   CMYK 0/0/0/0   Branco puro (sem Pantone)   (Faixas, águia e letras do logo)
+  Laranja DPA      HEX #DE6D27   RGB 222 109 39   CMYK 2/63/93/4   Pantone 7578 C (ΔE 2,0)   (Par de faixas central, olho da águia, ESQUADRÃO)
 
 OBSERVAÇÕES
 - O desenho dos logos vem direto dos vetores do KV; o texto ESQUADRÃO foi convertido em curva.
-- O KV foi feito em RGB e não traz Pantone. O CMYK acima é conversão de referência: aprovar com prova de cor.
+- O KV foi feito em RGB e não traz Pantone oficial. O Pantone indicado é o mais próximo de cada cor (diferença ΔE entre 1,6 e 3,7).
+- Tinta poliéster automotiva: pedir à loja pelo Pantone, cor lisa (sem metálico). O branco é branco puro.
+- O CMYK acima é conversão de referência. Aprovar plaqueta / prova de cor antes de aplicar.
+- 02_cores_tinta_poliester.png: ficha das cores para mandar à loja de tintas.
